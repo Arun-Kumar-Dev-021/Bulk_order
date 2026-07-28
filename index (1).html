@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCut — Farm Fresh Meat, Delivered to Your Door</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #111110;
+      --surface: #1c1c1a;
+      --border: #2e2e2b;
+      --red: #c0392b;
+      --red-hover: #a93226;
+      --gold: #c9952a;
+      --text: #f0ebe0;
+      --muted: #9e9a8e;
+      --white: #ffffff;
+      --green: #25d366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2rem;
+      background: rgba(17,17,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--red); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--red-hover) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 1100px; margin: 0 auto;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 28px; height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      max-width: 820px;
+      margin-bottom: 1.5rem;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--red); color: var(--white);
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--red-hover); transform: translateY(-1px); }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--green); color: var(--white);
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-whatsapp:hover { opacity: 0.88; transform: translateY(-1px); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--text);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* DIVIDER */
+    .section-divider {
+      width: 100%; height: 1px;
+      background: var(--border);
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    /* PRODUCTS */
+    .section {
+      max-width: 1100px; margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 3rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .product-card:hover { border-color: var(--red); transform: translateY(-3px); }
+    .product-img {
+      width: 100%; height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      background: #1f1f1d;
+    }
+    .product-info { padding: 1.25rem; }
+    .product-name {
+      font-weight: 600; font-size: 1rem; color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .product-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--gold); font-weight: 700;
+    }
+    .product-price span { font-size: 0.75rem; font-family: 'Inter', sans-serif; color: var(--muted); font-weight: 400; }
+
+    /* HOW IT WORKS */
+    .how-bg {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .step-card { position: relative; }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .step-title { font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 0.4rem; }
+    .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* BULK ORDERING */
+    .bulk-section {
+      max-width: 1100px; margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .bulk-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(192,57,43,0.12);
+      border: 1px solid rgba(192,57,43,0.3);
+      color: var(--red);
+      font-size: 0.78rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .bulk-content h2 { margin-bottom: 1rem; }
+    .bulk-content p { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.7; }
+    .discount-tiers { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+    .tier {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+    }
+    .tier-label { font-size: 0.875rem; color: var(--muted); }
+    .tier-discount { font-weight: 700; color: var(--gold); font-size: 0.95rem; }
+    .captain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .captain-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .captain-icon {
+      width: 52px; height: 52px;
+      background: rgba(192,57,43,0.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .captain-title { font-weight: 600; color: var(--text); font-size: 1rem; }
+    .captain-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .captain-steps { display: flex; flex-direction: column; gap: 0.75rem; }
+    .captain-step {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .captain-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(192,57,43,0.2);
+      color: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 600;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* FORM */
+    .form-bg {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .form-inner {
+      max-width: 640px; margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .form-inner h2 { margin-bottom: 0.75rem; }
+    .form-inner p { color: var(--muted); margin-bottom: 2rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { font-size: 0.8rem; font-weight: 500; color: var(--muted); display: block; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--red); }
+    select option { background: var(--bg); }
+    textarea { resize: vertical; min-height: 80px; }
+    .btn-submit {
+      width: 100%;
+      background: var(--red); color: var(--white);
+      border: none; border-radius: 8px;
+      padding: 0.9rem;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-submit:hover { background: var(--red-hover); }
+
+    /* FOOTER */
+    footer {
+      max-width: 1100px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--text);
+    }
+    .footer-logo span { color: var(--red); }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .bulk-section { grid-template-columns: 1fr; gap: 2rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: 1; }
+      footer { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Fresh<span>Cut</span></div>
+  <div class="nav-links">
+    <a href="#products">Our Meat</a>
+    <a href="#how">How It Works</a>
+    <a href="#bulk">Bulk Orders</a>
+    <a href="#order" class="nav-cta">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Farm Fresh · Same Day Delivery</div>
+  <h1>Fresh meat at your door, <em>cheaper</em> when your building orders together.</h1>
+  <p class="hero-sub">FreshCut delivers premium quality meat directly to apartments — with bulk discounts when your neighbours order with you. One delivery, one community.</p>
+  <div class="hero-actions">
+    <a href="#order" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Place Bulk Order
+    </a>
+    <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20order%20fresh%20meat!" class="btn-whatsapp" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Order on WhatsApp
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">10%</div>
+      <div class="stat-label">off bulk orders above 5kg</div>
+    </div>
+    <div>
+      <div class="stat-num">Same day</div>
+      <div class="stat-label">delivery to your apartment</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">fresh, no preservatives</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <div class="reveal">
+    <div class="section-label">What We Sell</div>
+    <h2>Premium cuts, fair prices</h2>
+  </div>
+  <div class="products-grid reveal">
+    <div class="product-card">
+      <div class="product-img">🍗</div>
+      <div class="product-info">
+        <div class="product-name">Fresh Chicken</div>
+        <div class="product-desc">Farm-raised, cleaned and cut to order. Available whole or in pieces.</div>
+        <div class="product-price">₹220 <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🥩</div>
+      <div class="product-info">
+        <div class="product-name">Mutton</div>
+        <div class="product-desc">Tender goat meat, freshly sourced. Curry cut, chops, or boneless.</div>
+        <div class="product-price">₹680 <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🐟</div>
+      <div class="product-info">
+        <div class="product-name">Fresh Fish</div>
+        <div class="product-desc">Rohu, Catla, Pomfret & more. Cleaned, scaled and ready to cook.</div>
+        <div class="product-price">₹320 <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🍤</div>
+      <div class="product-info">
+        <div class="product-name">Prawns</div>
+        <div class="product-desc">Tiger and regular prawns, deveined on request. Perfect for weekends.</div>
+        <div class="product-price">₹550 <span>/ kg</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HOW IT WORKS -->
+<div id="how" class="how-bg">
+  <section class="section">
+    <div class="reveal">
+      <div class="section-label">The Process</div>
+      <h2>Fresh to your flat in 4 steps</h2>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Browse & choose</div>
+        <div class="step-desc">Pick your meat, quantity and preferred cut from our menu — online or on WhatsApp.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Place your order</div>
+        <div class="step-desc">Order individually or join your building's group order for a bigger discount.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">We prepare fresh</div>
+        <div class="step-desc">Your order is freshly sourced and cut the same morning. No frozen stock.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Delivered to you</div>
+        <div class="step-desc">We deliver straight to your building. Pay online via UPI or cash on delivery.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BULK ORDERING -->
+<section id="bulk">
+  <div class="bulk-section">
+    <div class="bulk-content reveal">
+      <div class="bulk-badge">🏢 Apartment Special</div>
+      <h2>Save more when your building orders together</h2>
+      <p>Organise a group order with your neighbours and unlock better prices for everyone. One delivery to your building — zero extra hassle for you.</p>
+      <div class="discount-tiers">
+        <div class="tier">
+          <span class="tier-label">Order above 3 kg</span>
+          <span class="tier-discount">5% OFF</span>
+        </div>
+        <div class="tier">
+          <span class="tier-label">Order above 7 kg</span>
+          <span class="tier-discount">10% OFF</span>
+        </div>
+        <div class="tier">
+          <span class="tier-label">Order above 15 kg</span>
+          <span class="tier-discount">15% OFF</span>
+        </div>
+      </div>
+      <a href="#order" class="btn-primary">Place a Bulk Order</a>
+    </div>
+    <div class="reveal">
+      <div class="captain-card">
+        <div class="captain-header">
+          <div class="captain-icon">🏆</div>
+          <div>
+            <div class="captain-title">The Block Captain Model</div>
+            <div class="captain-sub">How apartment group ordering works</div>
+          </div>
+        </div>
+        <div class="captain-steps">
+          <div class="captain-step">
+            <div class="captain-dot">1</div>
+            <div>One resident in your building becomes the Block Captain and collects orders from neighbours on WhatsApp</div>
+          </div>
+          <div class="captain-step">
+            <div class="captain-dot">2</div>
+            <div>The captain sends us a combined order — e.g. 8 kg chicken, 3 kg mutton — via our bulk order form</div>
+          </div>
+          <div class="captain-step">
+            <div class="captain-dot">3</div>
+            <div>Your building gets the bulk discount. We deliver everything in one trip to the building entrance</div>
+          </div>
+          <div class="captain-step">
+            <div class="captain-dot">4</div>
+            <div>The captain distributes to each flat. Everyone saves money, we save delivery time. Win-win!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ORDER FORM -->
+<div id="order" class="form-bg">
+  <div class="form-inner">
+    <div class="reveal">
+      <div class="section-label">Place Your Order</div>
+      <h2>Ready to order?</h2>
+      <p>Fill in your details and we'll confirm within 30 minutes via WhatsApp.</p>
+    </div>
+    <form class="reveal" onsubmit="handleSubmit(event)">
+      <div class="form-grid">
+        <div>
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Rahul Sharma" required />
+        </div>
+        <div>
+          <label for="phone">WhatsApp Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+        </div>
+        <div>
+          <label for="building">Building / Society Name</label>
+          <input type="text" id="building" placeholder="Sunshine Apartments, Block B" required />
+        </div>
+        <div>
+          <label for="flat">Flat Number</label>
+          <input type="text" id="flat" placeholder="204" required />
+        </div>
+        <div>
+          <label for="order-type">Order Type</label>
+          <select id="order-type">
+            <option value="individual">Individual Order</option>
+            <option value="bulk">Bulk / Group Order</option>
+          </select>
+        </div>
+        <div>
+          <label for="delivery">Preferred Delivery</label>
+          <select id="delivery">
+            <option>Today Morning (8–11 AM)</option>
+            <option>Today Evening (5–8 PM)</option>
+            <option>Tomorrow Morning (8–11 AM)</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="items">What would you like to order?</label>
+          <textarea id="items" placeholder="e.g. 2 kg chicken (curry cut), 1 kg mutton (boneless), 500g prawns" required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Send Order Request →</button>
+    </form>
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;">Or just WhatsApp us directly at <strong style="color:var(--text)">+91 99999 99999</strong></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fresh<span>Cut</span></div>
+  <p style="color:var(--muted);font-size:0.82rem;">Fresh meat. Real savings. Your community.</p>
+  <div class="footer-links">
+    <a href="#products">Menu</a>
+    <a href="#bulk">Bulk Orders</a>
+    <a href="https://wa.me/919999999999" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const building = document.getElementById('building').value;
+    const flat = document.getElementById('flat').value;
+    const items = document.getElementById('items').value;
+    const delivery = document.getElementById('delivery').value;
+    const type = document.getElementById('order-type').value;
+
+    const msg = `Hi FreshCut! I'd like to place an order 🥩%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ABuilding: ${encodeURIComponent(building)}, Flat ${encodeURIComponent(flat)}%0AOrder Type: ${encodeURIComponent(type)}%0ADelivery: ${encodeURIComponent(delivery)}%0AItems: ${encodeURIComponent(items)}`;
+
+    window.open(`https://wa.me/919999999999?text=${msg}`, '_blank');
+  }
+</script>
+</body>
+</html>
